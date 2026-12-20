@@ -67,8 +67,6 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
   const handleItemClick = useCallback(
     (item: CircularGalleryItem, index: number) => {
       console.log(item.text, index);
-      // Clicking the already-focused center item opens full-screen preview;
-      // clicking a side item smoothly focuses it in the 3D gallery.
       if (index === activeIndexRef.current) {
         const matched = filteredItems[index];
         if (matched) setLightboxItem(matched);
@@ -124,13 +122,13 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
           className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end"
         >
           <div>
-            <p className="font-mono text-[11px] font-medium tracking-[0.26em] text-[#2563EB] uppercase">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.26em] text-[#D50000] uppercase">
               Curated Archive
             </p>
-            <h2 className="mt-3 font-['Plus_Jakarta_Sans'] text-4xl font-bold tracking-[-0.03em] text-[#102A43] sm:text-5xl">
+            <h2 className="font-heading mt-3 text-4xl font-bold tracking-tight text-[#111111] uppercase sm:text-5xl">
               Beyond Technology.
             </h2>
-            <p className="mt-3 text-base font-normal tracking-tight text-[#172B4D]/70 sm:text-lg">
+            <p className="mt-3 text-base font-normal tracking-tight text-[#666666] sm:text-lg">
               Engineering ideas. Creating experiences.
             </p>
           </div>
@@ -138,7 +136,7 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
           {/* Minimal Typographic Category Navigation */}
           <nav
             aria-label="Gallery category filter"
-            className="flex flex-wrap items-center gap-x-5 gap-y-2.5 border-b border-[#DCE8F5] pb-2.5"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2.5 border-b border-[#E5E5E5] pb-2.5"
           >
             {FILTER_TABS.map((tab) => {
               const selected = filter === tab;
@@ -151,10 +149,10 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
                     setActiveIndex(0);
                   }}
                   aria-pressed={selected}
-                  className={`relative pb-1 font-mono text-[11px] font-semibold tracking-[0.16em] uppercase transition-colors duration-200 focus:outline-none focus-visible:text-[#2563EB] ${
+                  className={`font-nav relative pb-1 text-xs font-medium tracking-[0.12em] uppercase transition-colors duration-200 focus:outline-none focus-visible:text-[#D50000] ${
                     selected
-                      ? 'text-[#2563EB]'
-                      : 'text-[#102A43]/45 hover:text-[#102A43]'
+                      ? 'text-[#D50000]'
+                      : 'text-[#666666] hover:text-[#111111]'
                   }`}
                 >
                   {tab}
@@ -162,7 +160,7 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
                     <motion.span
                       layoutId="gallery-category-underline"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute right-0 -bottom-[11px] left-0 h-[2px] bg-[#2563EB]"
+                      className="absolute right-0 -bottom-[11px] left-0 h-[2px] bg-[#D50000]"
                     />
                   )}
                 </button>
@@ -185,7 +183,7 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
             key={filter}
             items={circularItems}
             bend={3}
-            textColor="#102A43"
+            textColor="#111111"
             borderRadius={0.05}
             scrollEase={0.05}
             itemSize={1.02}
@@ -194,7 +192,7 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
             shadow={0.16}
             fadeEdges={0.14}
             openOnClick={false}
-            font='600 20px "Plus Jakarta Sans", sans-serif'
+            font='600 20px "Oswald", sans-serif'
             onActiveChange={(index) => setActiveIndex(index)}
             onItemClick={handleItemClick}
           />
@@ -204,21 +202,21 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
       {/* Spacious Editorial Caption & Minimal Controls Beneath Gallery */}
       <div className="mx-auto mt-2 max-w-7xl px-4 sm:px-6 lg:px-8">
         {activeItem && (
-          <div className="flex flex-col items-start justify-between gap-6 border-t border-[#DCE8F5]/80 pt-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-6 border-t border-[#E5E5E5] pt-6 sm:flex-row sm:items-center">
             <div className="max-w-2xl">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#2563EB] uppercase">
+                <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#D50000] uppercase">
                   {activeItem.category}
                 </span>
-                <span className="h-3 w-[1px] bg-[#DCE8F5]" aria-hidden="true" />
-                <span className="font-mono text-[11px] text-[#102A43]/45">
+                <span className="h-3 w-[1px] bg-[#E5E5E5]" aria-hidden="true" />
+                <span className="font-mono text-[11px] text-[#666666]">
                   {String((activeIndex % filteredItems.length) + 1).padStart(2, '0')} /{' '}
                   {String(filteredItems.length).padStart(2, '0')}
                 </span>
                 {activeItem.type === 'video' && (
                   <>
-                    <span className="h-3 w-[1px] bg-[#DCE8F5]" aria-hidden="true" />
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#2563EB]">
+                    <span className="h-3 w-[1px] bg-[#E5E5E5]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#D50000]">
                       <Play className="h-3 w-3 fill-current" />
                       <span>VIDEO</span>
                     </span>
@@ -226,10 +224,10 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
                 )}
               </div>
 
-              <p className="mt-1.5 font-['Plus_Jakarta_Sans'] text-lg font-semibold text-[#102A43] sm:text-xl">
+              <p className="font-heading mt-1.5 text-lg font-bold text-[#111111] sm:text-xl">
                 {activeItem.title}
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-[#172B4D]/70">
+              <p className="mt-1 text-sm leading-relaxed text-[#666666]">
                 {activeItem.caption}
               </p>
             </div>
@@ -238,12 +236,12 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
               <button
                 type="button"
                 onClick={() => setLightboxItem(activeItem)}
-                className="group inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.14em] text-[#102A43] uppercase transition-colors hover:text-[#2563EB] focus:outline-none focus-visible:text-[#2563EB]"
+                className="font-button group inline-flex items-center gap-1.5 text-xs font-semibold text-[#111111] transition-colors hover:text-[#D50000] focus:outline-none focus-visible:text-[#D50000]"
               >
                 <span>
                   {activeItem.type === 'video' ? 'Play Full Video' : 'View Fullscreen'}
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-[#2563EB] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-4 w-4 text-[#D50000] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
 
               <div className="flex items-center gap-1.5">
@@ -251,7 +249,7 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
                   type="button"
                   onClick={() => stepGallery(-1)}
                   aria-label="Previous work"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE8F5] text-[#102A43] transition-colors duration-200 hover:border-[#2563EB] hover:text-[#2563EB]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E5E5] text-[#111111] transition-colors duration-200 hover:border-[#D50000] hover:text-[#D50000]"
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </button>
@@ -259,7 +257,7 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
                   type="button"
                   onClick={() => stepGallery(1)}
                   aria-label="Next work"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE8F5] text-[#102A43] transition-colors duration-200 hover:border-[#2563EB] hover:text-[#2563EB]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E5E5] text-[#111111] transition-colors duration-200 hover:border-[#D50000] hover:text-[#D50000]"
                 >
                   <ArrowRight className="h-4 w-4" />
                 </button>
@@ -283,16 +281,15 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
             aria-modal="true"
             aria-label={lightboxItem.title}
           >
-            {/* Minimal Top Bar */}
             <div
               onClick={(e) => e.stopPropagation()}
               className="mx-auto flex w-full max-w-6xl items-center justify-between"
             >
               <div>
-                <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#2563EB] uppercase">
+                <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#D50000] uppercase">
                   {lightboxItem.category}
                 </p>
-                <h3 className="mt-0.5 font-['Plus_Jakarta_Sans'] text-lg font-bold text-[#102A43] sm:text-xl">
+                <h3 className="font-heading mt-0.5 text-lg font-bold text-[#111111] sm:text-xl">
                   {lightboxItem.title}
                 </h3>
               </div>
@@ -307,7 +304,7 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
                     );
                   }}
                   aria-label="Previous item"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE8F5] bg-white text-[#102A43] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E5E5] bg-white text-[#111111] transition-colors hover:border-[#D50000] hover:text-[#D50000]"
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </button>
@@ -318,7 +315,7 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
                     setLightboxItem(filteredItems[(idx + 1) % filteredItems.length]);
                   }}
                   aria-label="Next item"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE8F5] bg-white text-[#102A43] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E5E5] bg-white text-[#111111] transition-colors hover:border-[#D50000] hover:text-[#D50000]"
                 >
                   <ArrowRight className="h-4 w-4" />
                 </button>
@@ -326,14 +323,13 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
                   type="button"
                   onClick={() => setLightboxItem(null)}
                   aria-label="Close full-screen preview"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#102A43] text-white transition-colors hover:bg-[#2563EB]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#111111] text-white transition-colors hover:bg-[#D50000]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            {/* Uncropped Original Media */}
             <motion.div
               key={lightboxItem.id}
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.985 }}
@@ -349,23 +345,22 @@ export const CreativeGallerySection: React.FC<CreativeGallerySectionProps> = ({
                   controls
                   autoPlay
                   playsInline
-                  className="max-h-[70vh] w-auto rounded-2xl shadow-[0_24px_60px_rgba(16,42,67,0.14)]"
+                  className="max-h-[70vh] w-auto rounded-2xl shadow-[0_24px_60px_rgba(17,17,17,0.14)]"
                 />
               ) : (
                 <img
                   src={lightboxItem.src}
                   alt={lightboxItem.title}
-                  className="max-h-[70vh] w-auto rounded-2xl object-contain shadow-[0_24px_60px_rgba(16,42,67,0.14)]"
+                  className="max-h-[70vh] w-auto rounded-2xl object-contain shadow-[0_24px_60px_rgba(17,17,17,0.14)]"
                 />
               )}
             </motion.div>
 
-            {/* Minimal Bottom Caption */}
             <div
               onClick={(e) => e.stopPropagation()}
               className="mx-auto w-full max-w-3xl text-center"
             >
-              <p className="text-sm leading-relaxed text-[#172B4D]/80">
+              <p className="text-sm leading-relaxed text-[#666666]">
                 {lightboxItem.caption}
               </p>
             </div>

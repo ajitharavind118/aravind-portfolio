@@ -106,7 +106,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-[#172B4D]">
+      <div className="min-h-screen bg-white text-[#292929]">
         {!preloaderDone && <Preloader onComplete={() => setPreloaderDone(true)} />}
 
         <Navbar
@@ -176,9 +176,9 @@ export function App() {
               transition={{ duration: 0.22 }}
               role="status"
               aria-live="polite"
-              className="fixed right-4 bottom-5 left-4 z-[105] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-[#2563EB]/25 bg-white/95 px-4 py-3 text-xs font-medium text-[#102A43] shadow-[0_14px_38px_rgba(16,42,67,0.16)] backdrop-blur-md sm:right-6 sm:left-auto sm:text-sm"
+              className="fixed right-4 bottom-5 left-4 z-[105] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-[#D50000]/25 bg-white/95 px-4 py-3 text-xs font-medium text-[#111111] shadow-[0_14px_38px_rgba(17,17,17,0.16)] backdrop-blur-md sm:right-6 sm:left-auto sm:text-sm"
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F1F7FC] text-[#2563EB]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F5F5F5] text-[#D50000]">
                 <Info className="h-4 w-4" />
               </span>
               <span className="leading-snug">{toastMessage}</span>

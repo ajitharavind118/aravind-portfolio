@@ -17,7 +17,7 @@ export const HighlightBadges: React.FC = () => {
   return (
     <section
       aria-label="Professional Highlights"
-      className="border-y border-[#DCE8F5] bg-[#F1F7FC] py-5"
+      className="border-y border-[#E5E5E5] bg-[#F5F5F5] py-5"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -32,12 +32,12 @@ export const HighlightBadges: React.FC = () => {
             return (
               <div
                 key={badge.label}
-                className="flex items-center gap-2.5 rounded-full border border-[#2563EB]/15 bg-white px-4 py-2 shadow-[0_2px_10px_rgba(16,42,67,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2563EB]/35 hover:shadow-[0_6px_16px_rgba(37,99,235,0.08)]"
+                className="flex items-center gap-2.5 rounded-full border border-[#111111]/10 bg-white px-4 py-2 shadow-[0_2px_10px_rgba(17,17,17,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D50000]/40 hover:shadow-[0_6px_16px_rgba(213,0,0,0.08)]"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F1F7FC] text-[#2563EB]">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F5F5F5] text-[#D50000]">
                   <Icon className="h-3.5 w-3.5" />
                 </span>
-                <span className="text-xs font-semibold tracking-tight text-[#102A43] sm:text-sm">
+                <span className="text-xs font-semibold tracking-tight text-[#111111] sm:text-sm">
                   {badge.label}
                 </span>
               </div>

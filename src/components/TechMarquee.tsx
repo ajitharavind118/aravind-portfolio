@@ -42,10 +42,10 @@ export const TechMarquee: React.FC = () => {
   return (
     <section
       aria-label="Technologies and Tools"
-      className="overflow-hidden border-b border-[#DCE8F5]/70 bg-white py-9"
+      className="overflow-hidden border-b border-[#E5E5E5] bg-white py-9"
     >
       <div className="mx-auto mb-5 max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <p className="font-mono text-xs font-medium tracking-[0.2em] text-[#2563EB] uppercase">
+        <p className="font-mono text-xs font-medium tracking-[0.2em] text-[#D50000] uppercase">
           Core Technologies &amp; Craft
         </p>
       </div>
@@ -69,10 +69,10 @@ export const TechMarquee: React.FC = () => {
               <div
                 key={`${tech.name}-${idx}`}
                 aria-hidden={isDuplicate ? true : undefined}
-                className="group flex shrink-0 items-center gap-2.5 rounded-xl border border-[#DCE8F5] bg-[#F1F7FC]/65 px-4 py-2.5 transition-colors duration-200 hover:border-[#2563EB]/35 hover:bg-white hover:shadow-[0_4px_14px_rgba(37,99,235,0.08)]"
+                className="group flex shrink-0 items-center gap-2.5 rounded-xl border border-[#E5E5E5] bg-[#F5F5F5]/80 px-4 py-2.5 transition-colors duration-200 hover:border-[#D50000]/40 hover:bg-white hover:shadow-[0_4px_14px_rgba(213,0,0,0.08)]"
               >
-                <Icon className="h-4 w-4 text-[#2563EB] transition-transform duration-200 group-hover:scale-110" />
-                <span className="text-sm font-medium whitespace-nowrap text-[#102A43]">
+                <Icon className="h-4 w-4 text-[#D50000] transition-transform duration-200 group-hover:scale-110" />
+                <span className="text-sm font-medium whitespace-nowrap text-[#111111]">
                   {tech.name}
                 </span>
               </div>

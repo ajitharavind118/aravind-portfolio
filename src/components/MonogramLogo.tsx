@@ -9,11 +9,11 @@ export const MonogramLogo: React.FC<MonogramLogoProps> = ({
   className = 'w-9 h-9',
   inverted = false,
 }) => {
-  const strokeColor = inverted ? '#FFFFFF' : '#2563EB';
-  const accentColor = inverted ? '#60A5FA' : '#102A43';
+  const strokeColor = inverted ? '#FF2020' : '#D50000';
+  const accentColor = inverted ? '#FFFFFF' : '#111111';
   const bgClass = inverted
     ? 'bg-white/10 border-white/20'
-    : 'bg-[#F1F7FC] border-[#2563EB]/20';
+    : 'bg-[#F5F5F5] border-[#111111]/15';
 
   return (
     <div

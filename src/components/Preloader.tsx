@@ -93,15 +93,21 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
         <motion.div
           key="preloader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: prefersReducedMotion ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{
+            opacity: 0,
+            transition: {
+              duration: prefersReducedMotion ? 0.15 : 0.45,
+              ease: [0.22, 1, 0.36, 1],
+            },
+          }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white px-6"
           role="status"
           aria-live="polite"
           aria-label="Loading Aravind R Portfolio"
         >
-          {/* Subtle atmospheric blue radial */}
+          {/* Subtle red atmospheric glow */}
           <div
-            className="pointer-events-none absolute h-72 w-72 rounded-full bg-[#60A5FA]/10 blur-3xl"
+            className="pointer-events-none absolute h-72 w-72 rounded-full bg-[#FF2020]/8 blur-3xl"
             aria-hidden="true"
           />
 
@@ -118,7 +124,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
                   cy="60"
                   r={radius}
                   fill="none"
-                  stroke="#E5EFFA"
+                  stroke="#E5E5E5"
                   strokeWidth="3"
                 />
                 <circle
@@ -126,7 +132,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
                   cy="60"
                   r={radius}
                   fill="none"
-                  stroke="#2563EB"
+                  stroke="#D50000"
                   strokeWidth="3"
                   strokeLinecap="round"
                   strokeDasharray={circumference}
@@ -145,7 +151,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
               >
                 <motion.path
                   d="M7 30L14.2 10H17.2L20.5 19.5"
-                  stroke="#102A43"
+                  stroke="#111111"
                   strokeWidth="2.6"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -155,7 +161,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
                 />
                 <motion.path
                   d="M10.2 23H18.4"
-                  stroke="#2563EB"
+                  stroke="#D50000"
                   strokeWidth="2.4"
                   strokeLinecap="round"
                   initial={prefersReducedMotion ? { pathLength: 1 } : { pathLength: 0 }}
@@ -164,7 +170,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
                 />
                 <motion.path
                   d="M21.5 30V10H27.8C30.8 10 32.8 11.8 32.8 14.6C32.8 17.4 30.8 19.2 27.8 19.2H21.5"
-                  stroke="#2563EB"
+                  stroke="#D50000"
                   strokeWidth="2.6"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -174,7 +180,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
                 />
                 <motion.path
                   d="M27.2 19.2L33 30"
-                  stroke="#102A43"
+                  stroke="#111111"
                   strokeWidth="2.6"
                   strokeLinecap="round"
                   initial={prefersReducedMotion ? { pathLength: 1 } : { pathLength: 0 }}
@@ -185,23 +191,23 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
             </div>
 
             <div className="mt-6 text-center">
-              <p className="font-['Plus_Jakarta_Sans'] text-base font-bold tracking-[0.22em] text-[#102A43]">
+              <p className="font-heading text-lg font-bold tracking-[0.22em] text-[#111111]">
                 ARAVIND R
               </p>
-              <p className="mt-2 font-mono text-[11px] font-medium tracking-[0.18em] text-[#2563EB]">
+              <p className="mt-2 font-mono text-[11px] font-medium tracking-[0.18em] text-[#D50000]">
                 BUILDING IDEAS. ENGINEERING THE FUTURE.
               </p>
             </div>
 
             {/* Minimal progress bar & numeric readout */}
             <div className="mt-5 flex w-48 items-center gap-3">
-              <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#F1F7FC]">
+              <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#F5F5F5]">
                 <div
-                  className="h-full rounded-full bg-[#2563EB] transition-[width] duration-150 ease-out"
+                  className="h-full rounded-full bg-[#D50000] transition-[width] duration-150 ease-out"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <span className="w-9 text-right font-mono text-[11px] font-medium text-[#102A43]/70">
+              <span className="w-9 text-right font-mono text-[11px] font-medium text-[#666666]">
                 {progress}%
               </span>
             </div>
